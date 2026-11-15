@@ -1,0 +1,36 @@
+{
+  "emojiLauncher": {
+    "enabled": true,
+    "recentEmojis": "€,👀"
+  },
+  "dankBitwarden": {
+    "enabled": true,
+    "trigger": ":b"
+  },
+  "dankKDEConnect": {
+    "enabled": true,
+    "selectedDeviceId": "efa94453_646a_4f80_b8e1_60884280b879"
+  },
+  "niriWindows": {
+    "enabled": true,
+    "noTrigger": false,
+    "trigger": "!"
+  },
+  "wallpaperCarousel": {
+    "enabled": true,
+    "itemWidth": 354,
+    "cornerRadius": 28
+  },
+  "customRunningApps": {
+    "enabled": true
+  },
+  "cmdBar": {
+    "enabled": true,
+    "fontSize": 12,
+    "scriptPath": "/home/connor/.bash/scripts/hoursdisplay",
+    "refreshMs": "1000"
+  },
+  "caffeine": {
+    "enabled": false
+  }
+}

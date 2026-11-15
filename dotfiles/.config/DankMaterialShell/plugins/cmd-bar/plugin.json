@@ -1,0 +1,11 @@
+{
+  "id": "cmdBar",
+  "name": "CMD bar",
+  "description": "Shows stdout from a shell script on the bar",
+  "version": "1.0.0",
+  "author": "me",
+  "type": "widget",
+  "component": "./MyWidget.qml",
+  "settings": "./MySettings.qml",
+  "permissions": ["process", "settings_read", "settings_write"]
+}

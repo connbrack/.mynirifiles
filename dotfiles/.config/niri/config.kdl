@@ -66,7 +66,8 @@ input {
 
     // Focus windows and outputs automatically when moving the mouse into them.
     // Setting max-scroll-amount="0%" makes it work only on windows already fully on screen.
-    // focus-follows-mouse max-scroll-amount="0%"
+    // focus-follows-mouse 
+    // max-scroll-amount="0%"
 }
 
 // You can configure outputs by their name, which you can find
@@ -85,14 +86,14 @@ output "eDP-1" {
     // for the resolution.
     // If the mode is omitted altogether or is invalid, niri will pick one automatically.
     // Run `niri msg outputs` while inside a niri instance to list all outputs and their modes.
-    mode "1920x1080@120.030"
+    // mode "1920x1080@120.030"
 
     // You can use integer or fractional scale, for example use 1.5 for 150% scale.
-    scale 1
+    // scale 1
 
     // Transform allows to rotate the output counter-clockwise, valid values are:
     // normal, 90, 180, 270, flipped, flipped-90, flipped-180 and flipped-270.
-    transform "normal"
+    // transform "normal"
 
     // Position of the output in the global coordinate space.
     // This affects directional monitor actions like "focus-monitor-left", and cursor movement.
@@ -103,7 +104,7 @@ output "eDP-1" {
     // so to put another output directly adjacent to it on the right, set its x to 1920.
     // If the position is unset or results in an overlap, the output is instead placed
     // automatically.
-    position x=1280 y=0
+    // position x=1280 y=0
 }
 
 // Settings that influence how windows are positioned and sized.
@@ -111,7 +112,7 @@ output "eDP-1" {
 // https://yalter.github.io/niri/Configuration:-Layout
 layout {
     // Set gaps around windows in logical pixels.
-    gaps 8
+    gaps 4
 
     // When to center a column when changing focus, options are:
     // - "never", default behavior, focusing an off-screen column will keep at the left
@@ -270,13 +271,16 @@ layout {
 // This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-sh-at-startup "qs -c noctalia-shell"
 spawn-sh-at-startup "wl-paste --watch cliphist store"
+spawn-at-startup "rbw-agent"
+spawn-at-startup "~/.config/niri/scripts/pin-workspaces.sh"
+spawn-at-startup "gnome-keyring-daemon --start --components=secrets"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
 
 hotkey-overlay {
     // Uncomment this line to disable the "Important Hotkeys" pop-up at startup.
-    // skip-at-startup
+    skip-at-startup
 }
 
 // Uncomment this line to ask the clients to omit their client-side decorations if possible.
@@ -289,7 +293,7 @@ prefer-no-csd
 // You can change the path where screenshots are saved.
 // A ~ at the front will be expanded to the home directory.
 // The path is formatted with strftime(3) to give you the screenshot date and time.
-screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+// screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
 // You can also set this to null to disable saving screenshots to disk.
 // screenshot-path null
@@ -302,10 +306,10 @@ animations {
     // off
 
     // Slow down all animations by this factor. Values below 1 speed them up instead.
-    slowdown 0.5
-    // workspace-switch {
-    //     off
-    // }
+    slowdown 0.3
+    workspace-switch {
+        off
+    }
 }
 
 // Window rules let you adjust behavior for individual windows.
@@ -323,13 +327,13 @@ window-rule {
 }
 
 // Open the Firefox picture-in-picture player as floating by default.
-window-rule {
+// window-rule {
     // This app-id regular expression will work for both:
     // - host Firefox (app-id is "firefox")
     // - Flatpak Firefox (app-id is "org.mozilla.firefox")
-    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
-    open-floating true
-}
+//    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+//    open-floating true
+//}
 
 // Example: block out two password managers from screen capture.
 // (This example rule is commented out with a "/-" in front.)
@@ -350,6 +354,13 @@ window-rule {
     clip-to-geometry true
 }
 
+// Named workspaces. These always exist, in this order, even when empty.
+workspace "ws1"
+workspace "ws2"
+workspace "ws3"
+workspace "ws4"
+workspace "ws5"
+
 binds {
     // Keys consist of modifiers separated by + signs, followed by an XKB key name
     // in the end. To find an XKB name for a particular key, you may use a program
@@ -366,10 +377,20 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
-    Mod+T hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
-    Mod+Return hotkey-overlay-title="Run an Application: rofi" { spawn-sh "rofi -show"; }
+    Ctrl+Shift+Escape hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
     Super+Delete hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
-    Super+V { spawn "/home/niri/.bash/scripts/rofi-cliphist"; }
+
+    Mod+Return hotkey-overlay-title="Run an Application: rofi" { spawn-sh "rofi -show drun -show-icons"; }
+    Alt+Space hotkey-overlay-title="Run an Application: rofi" { spawn-sh "rofi -show window"; }
+    Mod+V { spawn "sh" "-c" "cliphist list | rofi -dmenu -display-columns 2 -p 'Clipboard' | cliphist decode | wl-copy"; }
+    Mod+E { spawn "sh" "-c" "rofimoji --keybinding-copy 'Ctrl+y' --max-recent 0"; }
+    Mod+B { spawn "sh" "-c" "rofi-rbw --action copy --keybindings 'Control+t:type,Control+y:copy:username' --no-help"; }
+    Mod+R { spawn "sh" "-c" "/home/connor/.bash/scripts/ttsclip -ct 1.5"; }
+    Mod+C { screenshot; }
+    Print { screenshot; }
+    Ctrl+Print { screenshot-screen; }
+    Alt+Print { screenshot-window; }
+    Mod+Shift+R { spawn "sh" "-c" "/home/connor/.bash/scripts/ttsclip -bct 1.5"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
@@ -417,8 +438,8 @@ binds {
 
     // Alternative commands that move across workspaces when reaching
     // the first or last window in a column.
-    Mod+J     { focus-window-or-workspace-down; }
-    Mod+K     { focus-window-or-workspace-up; }
+    Mod+J           { focus-window-or-workspace-down; }
+    Mod+K           { focus-window-or-workspace-up; }
     Mod+Shift+J     { move-window-down-or-to-workspace-down; }
     Mod+Shift+K     { move-window-up-or-to-workspace-up; }
 
@@ -427,23 +448,17 @@ binds {
     Mod+Ctrl+Home { move-column-to-first; }
     Mod+Ctrl+End  { move-column-to-last; }
 
-//    Mod+Shift+Left  { focus-monitor-left; }
-//    Mod+Shift+Down  { focus-monitor-down; }
-//    Mod+Shift+Up    { focus-monitor-up; }
-//    Mod+Shift+Right { focus-monitor-right; }
-//    Mod+Shift+H     { focus-monitor-left; }
-//    Mod+Shift+J     { focus-monitor-down; }
-//    Mod+Shift+K     { focus-monitor-up; }
-//    Mod+Shift+L     { focus-monitor-right; }
+    // Mod+Ctrl+H     { focus-monitor-left; }
+    // Mod+Ctrl+J     { focus-monitor-down; }
+    // Mod+Ctrl+K     { focus-monitor-up; }
+    // Mod+Ctrl+L     { focus-monitor-right; }
+    // Mod+Shift+Ctrl+H  { move-column-to-monitor-left; }
+    // Mod+Shift+Ctrl+J  { move-column-to-monitor-down; }
+    // Mod+Shift+Ctrl+K  { move-column-to-monitor-up; }
+    // Mod+Shift+Ctrl+L  { move-column-to-monitor-right; }
 
-    Mod+Shift+Ctrl+Left  { move-column-to-monitor-left; }
-    Mod+Shift+Ctrl+Down  { move-column-to-monitor-down; }
-    Mod+Shift+Ctrl+Up    { move-column-to-monitor-up; }
-    Mod+Shift+Ctrl+Right { move-column-to-monitor-right; }
-    Mod+Shift+Ctrl+H     { move-column-to-monitor-left; }
-    Mod+Shift+Ctrl+J     { move-column-to-monitor-down; }
-    Mod+Shift+Ctrl+K     { move-column-to-monitor-up; }
-    Mod+Shift+Ctrl+L     { move-column-to-monitor-right; }
+    Mod+N { focus-monitor-next; }
+    Mod+Shift+N {move-window-to-monitor-next; }
 
     // Alternatively, there are commands to move just a single window:
     // Mod+Shift+Ctrl+Left  { move-window-to-monitor-left; }
@@ -459,8 +474,8 @@ binds {
     Mod+I              { focus-workspace-up; }
     Mod+Ctrl+Page_Down { move-column-to-workspace-down; }
     Mod+Ctrl+Page_Up   { move-column-to-workspace-up; }
-    Mod+Shift+N         { move-column-to-workspace-down; }
-    Mod+Shift+P         { move-column-to-workspace-up; }
+    //Mod+Shift+N         { move-column-to-workspace-down; }
+    // Mod+Shift+P         { move-column-to-workspace-up; }
 
     // Alternatively, there are commands to move just a single window:
     // Mod+Ctrl+Page_Down { move-window-to-workspace-down; }
@@ -511,11 +526,11 @@ binds {
     //
     // For example, with 2 workspaces + 1 empty, indices 3, 4, 5 and so on
     // will all refer to the 3rd workspace.
-    Mod+A { focus-workspace 1; }
-    Mod+S { focus-workspace 2; }
-    Mod+D { focus-workspace 3; }
-    Mod+F { focus-workspace 4; }
-    Mod+G { focus-workspace 5; }
+    Mod+A { focus-workspace "ws1"; }
+    Mod+S { focus-workspace "ws2"; }
+    Mod+D { focus-workspace "ws3"; }
+    Mod+F { focus-workspace "ws4"; }
+    Mod+G { focus-workspace "ws5"; }
     // Mod+6 { focus-workspace 6; }
     // Mod+7 { focus-workspace 7; }
     // Mod+8 { focus-workspace 8; }
@@ -547,10 +562,10 @@ binds {
     // Expel the bottom window from the focused column to the right.
     Mod+Period { expel-window-from-column; }
 
-    Mod+R { switch-preset-column-width; }
+    // Mod+R { switch-preset-column-width; }
     // Cycling through the presets in reverse order is also possible.
     // Mod+R { switch-preset-column-width-back; }
-    Mod+Shift+R { switch-preset-window-height; }
+    // Mod+Shift+R { switch-preset-window-height; }
     Mod+Ctrl+R { reset-window-height; }
     Mod+Shift+F { maximize-column; }
     Mod+Shift+M { fullscreen-window; }
@@ -559,7 +574,7 @@ binds {
     // Makes the column "fill the rest of the space".
     Mod+Ctrl+F { expand-column-to-available-width; }
 
-    Mod+C { center-column; }
+    Mod+Shift+C { center-column; }
 
     // Center all fully visible columns on screen.
     Mod+Ctrl+C { center-visible-columns; }
@@ -580,8 +595,8 @@ binds {
     // Mod+Shift+Equal { set-window-height "+10%"; }
 
     // Move the focused window between the floating and the tiling layout.
-    Mod+V       { toggle-window-floating; }
-    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+    Mod+Shift+T       { toggle-window-floating; }
+    Mod+T { switch-focus-between-floating-and-tiling; }
 
     // Toggle tabbed column display mode.
     // Windows in this column will appear as vertical tabs,
@@ -596,9 +611,6 @@ binds {
     // Mod+Space       { switch-layout "next"; }
     // Mod+Shift+Space { switch-layout "prev"; }
 
-    Print { screenshot; }
-    Ctrl+Print { screenshot-screen; }
-    Alt+Print { screenshot-window; }
 
     // Applications such as remote-desktop clients and software KVM switches may
     // request that niri stops processing the keyboard shortcuts defined here
@@ -618,3 +630,12 @@ binds {
     // moving the mouse or pressing any other key.
     // Mod+Shift+P { power-off-monitors; }
 }
+environment {
+    QT_QPA_PLATFORMTHEME "qt6ct"
+    QT_QPA_PLATFORM "wayland"
+}
+
+// DMS Include Configs
+include "dms/cursor.kdl"
+include "dms/outputs.kdl"
+include "dms/binds.kdl"
