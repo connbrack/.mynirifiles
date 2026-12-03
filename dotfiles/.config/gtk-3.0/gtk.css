@@ -1,0 +1,65 @@
+/* Catppuccin Macchiato for GTK3 apps (use with gtk-theme = adw-gtk3-dark)
+ * Install to ~/.config/gtk-3.0/gtk.css and restart apps.
+ * GTK3 has no CSS variables, so this uses @define-color.
+ */
+
+/* accent: mauve (swap for blue #8aadf4, lavender #b7bdf8, pink #f5bde6, ...) */
+@define-color accent_color      #c6a0f6;
+@define-color accent_bg_color   #c6a0f6;
+@define-color accent_fg_color   #181926;
+
+@define-color destructive_color    #ed8796;
+@define-color destructive_bg_color #ed8796;
+@define-color destructive_fg_color #181926;
+
+@define-color success_color    #a6da95;
+@define-color success_bg_color #a6da95;
+@define-color success_fg_color #181926;
+
+@define-color warning_color    #eed49f;
+@define-color warning_bg_color #eed49f;
+@define-color warning_fg_color #181926;
+
+@define-color error_color    #ed8796;
+@define-color error_bg_color #ed8796;
+@define-color error_fg_color #181926;
+
+/* surfaces */
+@define-color window_bg_color #24273a;   /* base */
+@define-color window_fg_color #cad3f5;   /* text */
+
+@define-color view_bg_color #1e2030;     /* mantle */
+@define-color view_fg_color #cad3f5;
+
+@define-color headerbar_bg_color       #1e2030;
+@define-color headerbar_fg_color       #cad3f5;
+@define-color headerbar_border_color   #363a4f;
+@define-color headerbar_backdrop_color #24273a;
+@define-color headerbar_shade_color    rgba(0, 0, 0, 0.36);
+@define-color headerbar_darker_shade_color rgba(0, 0, 0, 0.9);
+
+@define-color sidebar_bg_color          #1e2030;
+@define-color sidebar_fg_color          #cad3f5;
+@define-color sidebar_backdrop_color    #24273a;
+@define-color sidebar_shade_color       rgba(0, 0, 0, 0.36);
+@define-color secondary_sidebar_bg_color       #181926;
+@define-color secondary_sidebar_fg_color       #cad3f5;
+@define-color secondary_sidebar_backdrop_color #1e2030;
+@define-color secondary_sidebar_shade_color    rgba(0, 0, 0, 0.36);
+
+@define-color card_bg_color    #363a4f;  /* surface0 */
+@define-color card_fg_color    #cad3f5;
+@define-color card_shade_color rgba(0, 0, 0, 0.36);
+
+@define-color thumbnail_bg_color #363a4f;
+@define-color thumbnail_fg_color #cad3f5;
+
+@define-color dialog_bg_color #24273a;
+@define-color dialog_fg_color #cad3f5;
+
+@define-color popover_bg_color    #1e2030;
+@define-color popover_fg_color    #cad3f5;
+@define-color popover_shade_color rgba(0, 0, 0, 0.36);
+
+@define-color shade_color      rgba(0, 0, 0, 0.36);
+@define-color scrollbar_outline_color rgba(0, 0, 0, 0.5);

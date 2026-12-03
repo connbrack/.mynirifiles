@@ -1,0 +1,52 @@
+/* Catppuccin Macchiato for libadwaita (GTK4, libadwaita 1.6+ CSS variables)
+ * Install to ~/.config/gtk-4.0/gtk.css and restart apps.
+ * Accent: mauve. Swap the three --accent-* values to change it
+ * (blue #8aadf4, lavender #b7bdf8, pink #f5bde6, ...).
+ */
+:root {
+  --accent-color: #c6a0f6;
+  --accent-bg-color: #c6a0f6;
+  --accent-fg-color: #181926;
+  --destructive-color: #ed8796;
+  --destructive-bg-color: #ed8796;
+  --destructive-fg-color: #181926;
+  --success-color: #a6da95;
+  --success-bg-color: #a6da95;
+  --success-fg-color: #181926;
+  --warning-color: #eed49f;
+  --warning-bg-color: #eed49f;
+  --warning-fg-color: #181926;
+  --error-color: #ed8796;
+  --error-bg-color: #ed8796;
+  --error-fg-color: #181926;
+  --window-bg-color: #24273a;
+  --window-fg-color: #cad3f5;
+  --view-bg-color: #1e2030;
+  --view-fg-color: #cad3f5;
+  --headerbar-bg-color: #1e2030;
+  --headerbar-fg-color: #cad3f5;
+  --headerbar-border-color: #363a4f;
+  --headerbar-backdrop-color: #24273a;
+  --headerbar-shade-color: rgba(0, 0, 0, 0.36);
+  --headerbar-darker-shade-color: rgba(0, 0, 0, 0.9);
+  --sidebar-bg-color: #1e2030;
+  --sidebar-fg-color: #cad3f5;
+  --sidebar-backdrop-color: #24273a;
+  --sidebar-shade-color: rgba(0, 0, 0, 0.36);
+  --secondary-sidebar-bg-color: #181926;
+  --secondary-sidebar-fg-color: #cad3f5;
+  --secondary-sidebar-backdrop-color: #1e2030;
+  --secondary-sidebar-shade-color: rgba(0, 0, 0, 0.36);
+  --card-bg-color: #363a4f;
+  --card-fg-color: #cad3f5;
+  --card-shade-color: rgba(0, 0, 0, 0.36);
+  --thumbnail-bg-color: #363a4f;
+  --thumbnail-fg-color: #cad3f5;
+  --dialog-bg-color: #24273a;
+  --dialog-fg-color: #cad3f5;
+  --popover-bg-color: #1e2030;
+  --popover-fg-color: #cad3f5;
+  --popover-shade-color: rgba(0, 0, 0, 0.36);
+  --shade-color: rgba(0, 0, 0, 0.36);
+  --scrollbar-outline-color: rgba(0, 0, 0, 0.5);
+}
